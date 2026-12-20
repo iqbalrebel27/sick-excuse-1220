@@ -9,9 +9,9 @@ never crashes on unwritable paths.
 import os
 
 FALLBACK_ENTRY = (
-    "sorry, can't come in \u2014 stomach bug since 3:17 a.m.; my roommate "
-    "Jonah is announcing my bathroom trips like train departures, "
-    "and the 8:10 is now boarding."
+    "sorry, can't come in \u2014 flu since 5:03; my roommate Marco "
+    "counted 47 sneezes, opened a betting pool, and Chen in 3B put "
+    "$20 on 60 by noon."
 )
 
 
@@ -27,9 +27,9 @@ def _targets():
 
 
 def main():
-    # Gate: exactly one line, at most 160 characters (154 as shipped).
+    # Gate: exactly one line, at most 160 characters (137 as shipped).
     line = " ".join(FALLBACK_ENTRY.strip().split())[:160]
-    assert "\n" not in line and len(line) <= 160
+    assert "\n" not in line and len(line) == 137 and len(line) <= 160
     for path in _targets():
         try:
             parent = os.path.dirname(path)
